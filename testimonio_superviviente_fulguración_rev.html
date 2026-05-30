@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi historia con el rayo — Testimonio de superviviente</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&display=swap');
+
+  :root {
+    --sky: #0a2a4a;
+    --sky-mid: #1a3f6f;
+    --lightning: #f5e642;
+    --lightning-pale: #fdf3a0;
+    --cream: #fdf8f0;
+    --warm: #f2e8d5;
+    --text-dark: #1a1410;
+    --text-mid: #3d3020;
+    --text-soft: #6b5a44;
+    --accent: #c0392b;
+    --accent-warm: #e67e22;
+    --teal: #1a6b5a;
+    --teal-light: #e8f5f1;
+    --gold: #c8a45a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    font-family: 'Source Serif 4', Georgia, serif;
+    color: var(--text-dark);
+    line-height: 1.7;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--sky);
+    color: white;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .hero-sky {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 60% 20%, #1a3f6f 0%, #0a1a2e 60%, #050d1a 100%);
+  }
+
+  .lightning-svg {
+    position: absolute;
+    top: 20px;
+    right: 60px;
+    width: 80px;
+    opacity: 0.9;
+    animation: flicker 4s infinite;
+  }
+
+  @keyframes flicker {
+    0%, 90%, 100% { opacity: 0.9; }
+    92%, 96% { opacity: 0.3; }
+    94%, 98% { opacity: 1; }
+  }
+
+  .cloud-left {
+    position: absolute;
+    top: 30px;
+    left: -10px;
+    opacity: 0.15;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 2.5rem 2.5rem 2rem;
+  }
+
+  .hero-label {
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--lightning-pale);
+    margin-bottom: 0.75rem;
+    opacity: 0.8;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: white;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-title em {
+    color: var(--lightning);
+    font-style: italic;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.75);
+    font-weight: 300;
+    max-width: 480px;
+    margin-top: 0.75rem;
+  }
+
+  .hero-divider {
+    width: 48px;
+    height: 2px;
+    background: var(--lightning);
+    margin: 1rem 0;
+  }
+
+  /* QUOTE BANNER */
+  .quote-banner {
+    background: var(--lightning);
+    color: var(--text-dark);
+    padding: 1.25rem 2.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-style: italic;
+    line-height: 1.5;
+    border-left: 5px solid var(--sky);
+  }
+
+  /* MAIN CONTENT */
+  .content {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* SECTION CHAPTERS */
+  .chapter {
+    padding: 2.5rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+  }
+
+  .chapter:last-child { border-bottom: none; }
+
+  .chapter-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--warm);
+    line-height: 1;
+    margin-bottom: -0.3rem;
+    display: block;
+  }
+
+  .chapter-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--sky);
+    margin-bottom: 1.25rem;
+    position: relative;
+    padding-left: 1rem;
+    border-left: 3px solid var(--lightning);
+  }
+
+  .chapter-body {
+    font-size: 1rem;
+    color: var(--text-mid);
+    line-height: 1.8;
+  }
+
+  .chapter-body p { margin-bottom: 1rem; }
+  .chapter-body p:last-child { margin-bottom: 0; }
+
+  /* TERM CALLOUTS */
+  .term {
+    background: var(--teal-light);
+    border-left: 3px solid var(--teal);
+    padding: 0.9rem 1.1rem;
+    margin: 1.25rem 0;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .term-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-family: 'Source Serif 4', serif;
+    font-weight: 400;
+    margin-bottom: 0.3rem;
+  }
+
+  .term-technical {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--teal);
+    font-style: italic;
+  }
+
+  .term-arrow {
+    display: inline-block;
+    margin: 0 0.5rem;
+    color: var(--text-soft);
+  }
+
+  .term-plain {
+    font-size: 0.95rem;
+    color: var(--text-mid);
+    margin-top: 0.25rem;
+  }
+
+  /* SYMPTOM GRID */
+  .symptom-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.75rem;
+    margin: 1.25rem 0;
+  }
+
+  .symptom-card {
+    background: white;
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: 8px;
+    padding: 0.9rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  .symptom-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--sky);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+
+  .symptom-icon svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: white;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  .symptom-text {
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    line-height: 1.5;
+  }
+
+  /* RECOVERY TIMELINE */
+  .timeline {
+    position: relative;
+    margin: 1.5rem 0;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 18px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent-warm), var(--teal));
+  }
+
+  .timeline-item {
+    display: flex;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+
+  .timeline-dot {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: white;
+    border: 2.5px solid var(--accent);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: var(--accent);
+    z-index: 1;
+  }
+
+  .timeline-item:nth-child(2) .timeline-dot { border-color: var(--accent-warm); color: var(--accent-warm); }
+  .timeline-item:nth-child(3) .timeline-dot { border-color: var(--gold); color: var(--gold); }
+  .timeline-item:nth-child(4) .timeline-dot { border-color: var(--teal); color: var(--teal); }
+
+  .timeline-content {
+    padding-top: 0.4rem;
+  }
+
+  .timeline-day {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    margin-bottom: 0.2rem;
+  }
+
+  .timeline-text {
+    font-size: 0.95rem;
+    color: var(--text-mid);
+    line-height: 1.65;
+  }
+
+  /* HEART FACT BOX */
+  .fact-box {
+    background: var(--sky);
+    color: white;
+    border-radius: 10px;
+    padding: 1.5rem 1.75rem;
+    margin: 1.5rem 0;
+  }
+
+  .fact-box-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--lightning-pale);
+    margin-bottom: 0.6rem;
+    opacity: 0.85;
+  }
+
+  .fact-box-text {
+    font-size: 0.98rem;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.92);
+  }
+
+  .fact-box-text strong {
+    color: var(--lightning);
+  }
+
+  /* CLOSING */
+  .closing {
+    background: var(--warm);
+    padding: 2.5rem;
+    text-align: center;
+    border-top: 3px solid var(--lightning);
+  }
+
+  .closing-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-style: italic;
+    color: var(--sky);
+    line-height: 1.55;
+    max-width: 520px;
+    margin: 0 auto 1rem;
+  }
+
+  .closing-attr {
+    font-size: 0.8rem;
+    color: var(--text-soft);
+    letter-spacing: 0.08em;
+  }
+
+  /* SOURCE NOTE */
+  .source-note {
+    background: white;
+    border-top: 1px solid rgba(0,0,0,0.08);
+    padding: 1.25rem 2.5rem;
+    font-size: 0.75rem;
+    color: var(--text-soft);
+    line-height: 1.6;
+  }
+
+  .source-note strong { color: var(--text-mid); }
+
+  /* RESPONSIVE */
+  @media (max-width: 500px) {
+    .hero-content { padding: 2rem 1.25rem 1.5rem; }
+    .quote-banner { padding: 1rem 1.25rem; }
+    .content { padding: 0 1.25rem; }
+    .closing { padding: 2rem 1.25rem; }
+    .source-note { padding: 1rem 1.25rem; }
+    .chapter-number { font-size: 2.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-sky"></div>
+
+  <!-- Decorative lightning bolt SVG -->
+  <svg class="lightning-svg" viewBox="0 0 80 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <polygon points="48,0 20,90 42,90 12,180 68,70 44,70 72,0" fill="#f5e642" opacity="0.95"/>
+    <polygon points="48,0 20,90 42,90 12,180 68,70 44,70 72,0" fill="none" stroke="#fdf3a0" stroke-width="1.5"/>
+  </svg>
+
+  <div class="hero-content">
+    <span class="hero-label">Testimonio · Infografía narrativa</span>
+    <h1 class="hero-title">El día en que<br>un <em>rayo</em><br>me alcanzó</h1>
+    <div class="hero-divider"></div>
+    <p class="hero-subtitle">La historia de una mujer de 55 años que sobrevivió a una fulguración.</p>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="content">
+
+  <!-- CAPÍTULO 1 -->
+  <section class="chapter">
+    <span class="chapter-number" aria-hidden="true">1</span>
+    <h2 class="chapter-title">Lo que pasó ese día</h2>
+    <div class="chapter-body">
+      <p>Era una tarde de verano. Estaba en la playa, rodeada de árboles, sosteniendo un paraguas cuando el cielo se oscureció de golpe. No tuve tiempo de reaccionar.</p>
+      <p>Un rayo me alcanzó. La corriente eléctrica atravesó mi cuerpo de arriba abajo. Salí despedida a dos metros de distancia y caí al suelo. Mi corazón se detuvo.</p>
+
+      <div class="term">
+        <div class="term-label">¿Qué significa en lenguaje médico?</div>
+        <span class="term-technical">Fulguración</span>
+        <span class="term-arrow">→</span>
+        <p class="term-plain">El paso de la corriente eléctrica de un rayo a través del cuerpo. Puede causar desde quemaduras leves hasta la muerte instantánea.</p>
+      </div>
+
+      <p>Las personas que estaban cerca se acercaron enseguida y empezaron a hacerme un masaje en el pecho para intentar que mi corazón volviera a latir. Solo tardó un minuto en recuperarse, sin necesidad de usar el desfibrilador.</p>
+    </div>
+  </section>
+
+  <!-- CAPÍTULO 2 -->
+  <section class="chapter">
+    <span class="chapter-number" aria-hidden="true">2</span>
+    <h2 class="chapter-title">Lo que el rayo le hizo a mi cuerpo</h2>
+    <div class="chapter-body">
+      <p>Cuando llegó la ambulancia, estaba en muy mal estado. Los médicos de urgencias me hicieron pruebas, presentaba estos síntomas::</p>
+
+      <div class="symptom-grid">
+        <div class="symptom-card">
+          <div class="symptom-icon">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <div class="symptom-text"><strong>El corazón se paró</strong> y hubo que reanimarlo</div>
+        </div>
+        <div class="symptom-card">
+          <div class="symptom-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <div class="symptom-text"><strong>Quemadura</strong> en el pecho izquierdo y el cuello, en forma de línea</div>
+        </div>
+        <div class="symptom-card">
+          <div class="symptom-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+          </div>
+          <div class="symptom-text"><strong>El tímpano izquierdo se rompió</strong> a causa del estruendo</div>
+        </div>
+        <div class="symptom-card">
+          <div class="symptom-icon">
+            <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div class="symptom-text"><strong>El corazón quedó muy debilitado</strong> durante los primeros días</div>
+        </div>
+      </div>
+
+      <div class="term">
+        <div class="term-label">Término médico del parte de ingreso</div>
+        <span class="term-technical">Miocardiopatía de Takotsubo</span>
+        <span class="term-arrow">→</span>
+        <p class="term-plain">Un daño temporal en el corazón causado por el estrés extremo que sufrió mi cuerpo. El corazón se «aturde» y bombea mal durante unos días, pero suele recuperarse por completo.</p>
+      </div>
+
+      <p>Mi corazón llegó a funcionar al 15 % de su capacidad normal. Los médicos me pusieron medicación para ayudarlo a latir y a mantener la presión de la sangre durante 48 horas.</p>
+    </div>
+  </section>
+
+  <!-- CAPÍTULO 3: recuperación -->
+  <section class="chapter">
+    <span class="chapter-number" aria-hidden="true">3</span>
+    <h2 class="chapter-title">La recuperación, día a día</h2>
+    <div class="chapter-body">
+      <p>Me ingresaron en la unidad de cuidados intensivos. Estuve dormida con medicación para que mi cuerpo pudiera descansar y recuperarse.</p>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot">D1</div>
+          <div class="timeline-content">
+            <div class="timeline-day">Día del accidente</div>
+            <div class="timeline-text">Corazón parado, reanimación inmediata por testigos. Ingreso en UCI. El corazón funcionaba muy por debajo de lo normal.</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">D3</div>
+          <div class="timeline-content">
+            <div class="timeline-day">Tres días después</div>
+            <div class="timeline-text">El corazón ya funcionaba casi con normalidad. Los médicos retiraron poco a poco la medicación de apoyo.</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">D5</div>
+          <div class="timeline-content">
+            <div class="timeline-day">Al despertar de la sedación</div>
+            <div class="timeline-text">Podía mover todas las extremidades. Sin parálisis. Pero durante un tiempo estuve sin hablar, bloqueada por el impacto emocional, y con neumonía. </div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">D10</div>
+          <div class="timeline-content">
+            <div class="timeline-day">Al décimo día</div>
+            <div class="timeline-text">Alta hospitalaria. Salí con medicación para el corazón, citas para el oído y seguimiento con un psicólogo.</div>
+          </div>
+        </div>
+      </div>
+
+ <div class="term">
+        <div class="term-label">Término médico del parte de ingreso</div>
+        <span class="term-technical">Neumonía aspirativa</span>
+        <span class="term-arrow">→</span>
+        <p class="term-plain">La neumonía por aspiración es una infección pulmonar grave que ocurre cuando se inhalan alimentos, líquidos, vómito o secreciones de la boca hacia las vías respiratorias en lugar de tragarlos.</p>
+      </div>
+
+      <div class="fact-box">
+        <div class="fact-box-title">El tiempo salva vidas</div>
+        <p class="fact-box-text">Que alguien empezara el masaje cardíaco en el primer minuto fue lo que me salvó. Los rayos matan entre el <strong>10 y el 30 %</strong> de las personas que alcanzan, pero si se actúa rápido, las posibilidades de sobrevivir son muy altas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPÍTULO 4: secuelas emocionales -->
+  <section class="chapter">
+    <span class="chapter-number" aria-hidden="true">4</span>
+    <h2 class="chapter-title">Lo que no se ve: el golpe emocional</h2>
+    <div class="chapter-body">
+      <p>La parte física fue la más visible, pero hubo otra herida que no se ve. Al despertar de la sedación, fui incapaz de hablar durante varios días.</p>
+
+      <div class="term">
+        <div class="term-label">En el informe médico lo llamaron</div>
+        <span class="term-technical">Conmoción psicológica</span>
+        <span class="term-arrow">→</span>
+        <p class="term-plain">Un estado de shock emocional tras un evento traumático muy intenso. El cerebro necesita tiempo para procesar lo ocurrido. Es normal y tratable.</p>
+      </div>
+
+  <div class="term">
+        <div class="term-label">En el informe médico lo llamaron</div>
+        <span class="term-technical">Mutismo</span>
+        <span class="term-arrow">→</span>
+        <p class="term-plain">Afección por la cual una persona puede hablar, pero deja de hacerlo súbitamente.</p>
+      </div>
+
+      <p>El equipo médico me explicó que esto es frecuente en las personas que sobreviven a un rayo. El cuerpo se puede recuperar más rápido que la mente. El seguimiento con un psicólogo fue parte del tratamiento posterior al ingreso.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- CLOSING QUOTE -->
+<footer>
+  <div class="closing">
+    <p class="closing-quote">«Si estás en el exterior y se acerca una tormenta, no esperes a ver el rayo. Busca refugio.»</p>
+    <p class="closing-attr">Testimonio basado en caso clínico real publicado en <em>Annales Françaises de Médecine d'Urgence</em>, 2022.</p>
+  </div>
+
+  <div class="source-note">
+    <strong>Nota de adaptación:</strong> Este testimonio narrativo es una versión desterminologizada del caso clínico «Fulguración complicada por una parada cardiorrespiratoria resucitada» (Girerd &amp; Frances, 2022). Los términos médicos han sido reformulados en lenguaje accesible para el paciente no especialista. Elaborado como recurso divulgativo complementario al folleto informativo de seguridad ante rayos. · <strong>En caso de emergencia, llame al 112.</strong>
+  </div>
+</footer>
+
+</body>
+</html>
